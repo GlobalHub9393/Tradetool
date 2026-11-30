@@ -168,6 +168,24 @@
       promo:s&&['promo','nextup_promo'].includes(s.r.state)&&Number.isFinite(Number(s.r.credit))?String(s.r.credit):'',
       rep:'',notes:'',newPhone:s?.deviceLabel||''};
   }
+  function createRecordFromQuote() {
+    const quote = quoteSnapshot();
+    if (!quote?.c.tradeDevice || quote.c.noTrade) return;
+    const fields = recordFields(quote);
+    const details = {
+      record_date: fields.date, plan: fields.plan, new_phone: fields.newPhone,
+      trade_device: fields.device, storage: fields.storage, promo_quoted: fields.promo,
+      trade_value: recordCurrencyValue(quote.c.value), power_ok: fields.power,
+      lock_off: fields.lock, damage_free: fields.cracks
+    };
+    try {
+      sessionStorage.setItem('gtt-quote-draft-v1', JSON.stringify(details));
+    } catch {
+      window.alert('This browser could not transfer the quote. Allow site storage and try again.');
+      return;
+    }
+    window.location.assign('/record#from-quote');
+  }
   function conditionRadios(name,value,question){
     const selected=value===true?'yes':value===false?'no':'';
     const id='gttRecCondition'+name;
@@ -519,7 +537,7 @@
     mount.after(actions);
     createDialog('gttLanguageDialog','Customer quote translation');
     $('gttShowCustomerBtn').addEventListener('click',presentCustomer);
-    $('gttPrintTradeBtn').addEventListener('click',()=>window.location.assign('/record'));
+    $('gttPrintTradeBtn').addEventListener('click',createRecordFromQuote);
     new MutationObserver(syncActions).observe(dialog,{attributes:true,attributeFilter:['open']});
     const view=$('viewQuote');
     if (view) new MutationObserver(syncActions).observe(view,{attributes:true,attributeFilter:['hidden']});
