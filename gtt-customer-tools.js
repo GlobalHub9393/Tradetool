@@ -320,19 +320,6 @@
     populateRecordCatalog(form);
     window.GTTQuote?.ready?.then(()=>{if(form.isConnected)populateRecordCatalog(form);}).catch(()=>{});
   }
-  function openTradeRecord(){
-    const s=quoteSnapshot();
-    if(!s||!s.c.tradeDevice||s.c.noTrade)return;
-    const d=$('gttTradeRecordDialog');
-    // Preserve the in-progress draft even if the dialog is closed and reopened.
-    // Clearing or refreshing the page are the only ways to discard the draft.
-    if(!d.querySelector('form')){
-      d.innerHTML='<div class="gtt-cust-head"><span>Create Trade Record</span><button class="gtt-cust-x" type="button" data-cust-close aria-label="Close">×</button></div><div id="gttQuoteRecordMount"></div>';
-      mountRecordForm($('gttQuoteRecordMount'),s);
-      d.querySelector('[data-cust-close]').onclick=()=>d.close();
-    }
-    d.showModal();
-  }
   function readTradeRecord(form,s,blankCopy=false){
     const values=new FormData(form);
     const input=(name)=>blankCopy?'':String(values.get(name)||'').trim();
@@ -521,17 +508,6 @@
     $('gttPrintTradeBtn').hidden = !s?.c?.tradeDevice || !!s?.c?.noTrade;
   }
   function init() {
-    // Shared guidance for Create Trade and View All. Never duplicate when navigation reloads.
-    const tradePage=$('v4Record');
-    const lead=tradePage?.querySelector('.v4-sectionlead');
-    if(lead&&!tradePage.querySelector('[data-gtt-trade-notice]')){
-      const note=document.createElement('aside');
-      note.className='gtt-trade-usage-notice';
-      note.setAttribute('role','note');
-      note.setAttribute('data-gtt-trade-notice','');
-      note.innerHTML='<strong>Trade tracker reminder</strong><p>Not needed for same-day trades. Add records at any time. This is an unofficial internal tracker to avoid unnecessary repeat green checks—not a replacement for required AT&amp;T trade-in steps.</p>';
-      lead.after(note);
-    }
     const dialog = $('quoteDialog');
     const mount = $('quoteMount');
     if (!dialog || !mount) return;
@@ -542,16 +518,8 @@
     actions.innerHTML = '<button type="button" id="gttShowCustomerBtn">🌐 Customer language</button><button type="button" id="gttPrintTradeBtn">＋ Create Trade Record</button>';
     mount.after(actions);
     createDialog('gttLanguageDialog','Customer quote translation');
-    const tradeDialog=createDialog('gttTradeRecordDialog','Create trade record');
-    // Closing a dialog must never erase an unfinished customer record.
-    window.addEventListener('gtt-page-change',event=>{
-      const mount=$('gttStandaloneRecordMount');
-      // Hidden pages retain their form in memory; only Clear Form or a page reload removes it.
-      if(mount&&event.detail?.page==='record'&&!mount.querySelector('form'))mountRecordForm(mount,null,true);
-    });
-    if($('v4Record')?.classList.contains('active'))mountRecordForm($('gttStandaloneRecordMount'),null,true);
     $('gttShowCustomerBtn').addEventListener('click',presentCustomer);
-    $('gttPrintTradeBtn').addEventListener('click',openTradeRecord);
+    $('gttPrintTradeBtn').addEventListener('click',()=>window.location.assign('/record'));
     new MutationObserver(syncActions).observe(dialog,{attributes:true,attributeFilter:['open']});
     const view=$('viewQuote');
     if (view) new MutationObserver(syncActions).observe(view,{attributes:true,attributeFilter:['hidden']});

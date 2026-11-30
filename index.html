@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
 <title>Global Trade Tool — 4.9</title>
 <script defer src="/gtt-analytics.js"></script>
-<script defer src="/gtt-customer-tools.js"></script>
+<script defer src="/gtt-customer-tools.js?v=standalone-record"></script>
 <script defer src="/gtt-bundles.js"></script>
 <script defer src="/gtt-language.js"></script>
-<script defer src="/gtt-trade-tracker.js"></script>
+
 <style>
   :root{
     --blue:#0568AE; --blue-dark:#034b80; --navy1:#0b2a4a; --navy2:#06203b;
@@ -1635,33 +1635,6 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
   <nav class="v4-topnav"><div class="v4-topnav-inner"><button class="v4-navbtn active" data-v4go="home">Home</button><button class="v4-navbtn" data-v4go="trade">Trade Tool</button><button class="v4-navbtn" data-v4more>More</button></div></nav>
   <div class="v4-launch" data-v4go="news"><div><b>Apple Promo Updates</b><span>Duo is now available</span></div><em>View →</em></div>
   <section id="v4Home" class="v4-page active v4-home"><div class="v4-homeintro"><h2>What do you need?</h2><p>Build a full quote, create a trade-in record, or calculate sales tax.</p></div><div class="v4-lane" data-v4go="trade"><div class="v4-num">01</div><div class="v4-copy"><h3>Trade Tool</h3><p>The original GTT workflow with plans, activation type, device, trade value and current promotional result.</p><div class="v4-hint"><span>Full Quote</span><span>Current Promos</span><span>Exact Eligibility</span></div></div><div class="v4-arrow">›</div></div><button type="button" class="v4-lane" data-v4go="record"><div class="v4-num">02</div><div class="v4-copy"><h3>Trade-In Record</h3><p>Create and track trade-in records by store. Follow pending phones, received trades, and 40-day deadlines.</p><div class="v4-hint"><span>Standalone</span><span>40-Day Tracker</span></div></div><div class="v4-arrow">›</div></button><button type="button" class="v4-lane" data-v4go="tax"><div class="v4-num">03</div><div class="v4-copy"><h3>Sales Tax Calculator</h3><p>Add phones, tablets, and watches to calculate the New Jersey sales tax due at checkout.</p><div class="v4-hint"><span>Multiple Devices</span><span>Browns Mills UEZ</span></div></div><div class="v4-arrow">›</div></button></section>
-  <section id="v4Record" class="v4-page v4-section" aria-labelledby="gttRecordTitle">
-<button class="v4-back" data-v4go="home">← Home</button>
-<h2 id="gttRecordTitle">Trade-In Records</h2>
-<p class="v4-sectionlead">Create a trade, track its status, and follow outstanding phones for 40 days.</p>
-<div class="gtt-trk-top" id="gttTrackerToolbar">
-  <div class="gtt-trk-store-row"><label for="gttTrackerStore">Store</label><select id="gttTrackerStore" aria-label="Choose store"><option value="">All stores / choose for new trade</option></select></div>
-  <div class="gtt-trk-tabs"><button type="button" id="gttTrackerCreateTab" aria-pressed="true">＋ Create Trade</button><button type="button" id="gttTrackerListTab" aria-pressed="false">☷ View All</button></div>
-</div>
-<p id="gttTrackerNotice" class="gtt-trk-notice" role="status" hidden></p>
-<div id="gttTrackerCreate"><div id="gttStandaloneRecordMount" aria-live="polite"></div></div>
-<div id="gttTrackerList" hidden>
- <div class="gtt-trk-list-head"><h3>Store Trade Tracker</h3><button id="gttTrackerLock" type="button">🔓 Unlock details</button></div>
- <div class="gtt-trk-filter-row"><button id="gttTrackerFilterPending" type="button" aria-pressed="true">Pending</button><button id="gttTrackerFilterReceived" type="button" aria-pressed="false">Received</button><button id="gttTrackerFilterAll" type="button" aria-pressed="false">All</button></div>
- <input type="search" class="gtt-trk-search" id="gttTrackerSearch" placeholder="Search customer, phone, store or plan…" autocomplete="off" aria-label="Search trade records">
- <p id="gttTrackerListStatus" class="gtt-trk-list-status" role="status"></p><div class="gtt-trk-cards" id="gttTrackerCards"></div>
-</div>
-<dialog id="gttTrackerPinDialog" class="gtt-trk-dialog" aria-label="Unlock trade customer details">
- <div><h3>Unlock Customer Details</h3><button id="gttTrackerPinClose" class="gtt-trk-close" type="button" aria-label="Close">×</button></div>
- <p class="gtt-trk-pin-dots" id="gttTrackerPinDots">○○○○</p>
- <div class="gtt-trk-keypad"><button type="button" data-tracker-key="1">1</button><button type="button" data-tracker-key="2">2</button><button type="button" data-tracker-key="3">3</button><button type="button" data-tracker-key="4">4</button><button type="button" data-tracker-key="5">5</button><button type="button" data-tracker-key="6">6</button><button type="button" data-tracker-key="7">7</button><button type="button" data-tracker-key="8">8</button><button type="button" data-tracker-key="9">9</button><span></span><button type="button" data-tracker-key="0">0</button><button type="button" data-tracker-key="delete" aria-label="Backspace">⌫</button></div>
- <p id="gttTrackerPinMessage" class="gtt-trk-pin-note" role="status"></p>
-</dialog>
-<dialog id="gttTrackerEditDialog" class="gtt-trk-dialog" aria-label="Edit saved trade">
- <div><h3>Edit Trade Record</h3><button id="gttTrackerEditClose" class="gtt-trk-close" type="button" aria-label="Close">×</button></div>
- <form id="gttTrackerEditForm"></form>
-</dialog>
-</section>
 <section id="v4Tax" class="v4-page v4-section" aria-labelledby="taxTitle">
     <button class="v4-back" data-v4go="home">← Home</button>
     <div class="tax-heading"><h2 id="taxTitle">Sales Tax Calculator</h2><button id="taxClear" class="tax-quiet" type="button">Clear all</button></div>
@@ -6578,13 +6551,9 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (function(){
- const $=id=>document.getElementById(id), pages={home:$('v4Home'),quoteHelp:$('v4QuoteHelp'),tax:$('v4Tax'),record:$('v4Record'),news:$('v4News'),beta:$('v4Beta'),investigator:$('v4Investigator'),trade:$('tradePage')};
+ const $=id=>document.getElementById(id), pages={home:$('v4Home'),quoteHelp:$('v4QuoteHelp'),tax:$('v4Tax'),news:$('v4News'),beta:$('v4Beta'),investigator:$('v4Investigator'),trade:$('tradePage')};
  function closeMore(){$('v4More').classList.remove('open')}
- function go(name){document.body.classList.toggle('gtt-trade-active',name==='trade');Object.values(pages).forEach(p=>p&&p.classList.remove('active')); if(pages[name])pages[name].classList.add('active'); document.querySelectorAll('.v4-navbtn[data-v4go]').forEach(b=>b.classList.toggle('active',b.dataset.v4go===name)); closeMore(); window.dispatchEvent(new CustomEvent('gtt-page-change',{detail:{page:name}})); window.scrollTo({top:0,behavior:'instant'});}
- // A direct link uses the same tracker initialization as the home menu.
- if (/^\/tradein\/?$/.test(location.pathname)) {
-   window.addEventListener('load', () => go('record'), {once:true});
- }
+ function go(name){if(name==='record'){window.location.assign('/record');return;}document.body.classList.toggle('gtt-trade-active',name==='trade');Object.values(pages).forEach(p=>p&&p.classList.remove('active')); if(pages[name])pages[name].classList.add('active'); document.querySelectorAll('.v4-navbtn[data-v4go]').forEach(b=>b.classList.toggle('active',b.dataset.v4go===name)); closeMore(); window.dispatchEvent(new CustomEvent('gtt-page-change',{detail:{page:name}})); window.scrollTo({top:0,behavior:'instant'});}
  document.querySelectorAll('[data-v4go]').forEach(x=>x.addEventListener('click',e=>{e.preventDefault();go(x.dataset.v4go)}));
  document.querySelectorAll('[data-v4more]').forEach(x=>x.addEventListener('click',()=> $('v4More').classList.add('open'))); $('v4MoreClose').onclick=closeMore; $('v4More').addEventListener('click',e=>{if(e.target===$('v4More'))closeMore()});
  document.querySelector('[data-v4admin]').onclick=()=>{closeMore(); const b=$('adminOpenBtn'); if(b)b.click()};
