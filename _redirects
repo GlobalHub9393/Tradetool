@@ -1,4 +1,3 @@
-/record https://globalhub9393.github.io/TradeinRecord/ 302
-/record/ https://globalhub9393.github.io/TradeinRecord/ 302
-/tradein https://globalhub9393.github.io/TradeinRecord/ 302
-/tradein/ https://globalhub9393.github.io/TradeinRecord/ 302
+/tradein /record 302
+/tradein/ /record 302
+/record/ /record 302
