@@ -3939,7 +3939,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
   function nov20PromoClass(phone){
     if(!phone) return '';
     const id=String(phone.id||'');
-    if(id==='iphoneduo'||id.startsWith('iphone18pro')||id.startsWith('iphone18promax'))return 'iphoneHigh';
+    if((id==='iphoneduo'||id.startsWith('iphoneduo-'))||id.startsWith('iphone18pro')||id.startsWith('iphone18promax'))return 'iphoneHigh';
     if(id==='ip17'||id.startsWith('ip17-'))return 'iphone17';
     if(id.startsWith('zfold8'))return 'fold8';
     if(id.startsWith('zflip8')||id.startsWith('s26u')||id.startsWith('s26p'))return 'samsungHigh';
