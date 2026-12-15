@@ -3099,6 +3099,18 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
   await loadTradeDbFromSupabase();
   await loadCatalogFromSupabase();
+  const pro18Prices = {'256GB':[0,4.99], '512GB':[5.99,10.99], '1TB':[11.99,16.99], '2TB':[17.99,22.99]};
+  for (const phone of PHONES) {
+    if (phone.name !== 'iPhone 18 Pro') continue;
+    const prices = pro18Prices[phone.storage];
+    if (!prices || phone.tieredPriceRows?.length) continue;
+    [phone.tieredMonthlyNew, phone.tieredMonthlyUpgrade] = prices;
+    phone.tieredOffer = true;
+    phone.tieredPriceRows = ['new_line','upgrade'].map((activation_type, i) => ({
+      activation_type, monthly_price:prices[i], eligible_segments:['consumer'], active:true
+    }));
+  }
+
   const state = { plan:null, planSegment:'consumer', pendingPlanSegment:null, phone:null, value:null, tradePreset:null, pixel:false, galaxyAny:'none', nextUp:false, nextUpType:'anytime', nextPaid:null, tierAction:null,
     noTrade:false, tradeDevice:null, tradeStorage:null, tradeBaseValue:null, tradeValueMode:null,
     tradeCondition:{power:null,lock:null,cracks:null}
@@ -4241,7 +4253,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
       tieredSkip.style.display = showSkip ? 'block' : 'none';
       if(showSkip && !state.tradeDevice && !state.noTrade && state.tradeValueMode!=='manual'){
         tradeDbStatus.className='trade-db-status';
-        tradeDbStatus.textContent='Optional for this tiered quote — only choose a current phone if using Next Up / Next Up Anytime.';
+        tradeDbStatus.textContent=state.phone.name === 'iPhone 18 Pro' ? 'Skip trade to see tiered prices. Select a trade phone to quote the trade-in promotion.' : 'Optional for this tiered quote — only choose a current phone if using Next Up / Next Up Anytime.';
       }
     }
 
@@ -4283,7 +4295,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
       // A Next Up turn-in is an upgrade, not an extra trade-in bill credit.
       // If the NEW phone has an active tiered UPGRADE price, use that tiered price.
-      if(hasActiveTieredOffer(state.phone)&&useOct23S26Tier(state.phone,'upgrade')){
+      if(state.phone.name !== 'iPhone 18 Pro' && hasActiveTieredOffer(state.phone)&&useOct23S26Tier(state.phone,'upgrade')){
         const val = tieredPriceFor(state.phone,'upgrade');
         if(val !== undefined && val !== null){
           const total = Math.round(Number(val) * 36 * 100)/100;
@@ -4305,7 +4317,9 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
     const tierPlans = ['premium','extra','starter','value','55plus'];
 
-    if(hasActiveTieredOffer(state.phone) && tierPlans.includes(state.plan)&&useOct23S26Tier(state.phone,state.tierAction)){
+    const pro18TradeSelected = state.phone.name === 'iPhone 18 Pro' &&
+      (state.nextUp || (!state.noTrade && (state.tradeDevice || state.value != null)));
+    if(!pro18TradeSelected && hasActiveTieredOffer(state.phone) && tierPlans.includes(state.plan)&&useOct23S26Tier(state.phone,state.tierAction)){
       const newVal = tieredPriceFor(state.phone,'new');
       const upVal = tieredPriceFor(state.phone,'upgrade');
       const sameKnownPrice = newVal !== undefined && newVal !== null && upVal !== undefined && upVal !== null && Number(newVal) === Number(upVal);
@@ -4931,6 +4945,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     return `New: ${fmt(tieredPriceFor(phone,'new'))} · Upgrade: ${fmt(tieredPriceFor(phone,'upgrade'))}`;
   }
   function promoLabelForCompare(phone, r){
+    if(phone.name === 'iPhone 18 Pro' && r.state === 'promo') return moneyWhole(r.credit);
     if(hasActiveTieredOffer(phone)){
       if(r.state === 'tiered_final') return `Tiered ${state.tierAction === 'new' ? 'New' : 'Upgrade'}: $${Number(r.monthly).toFixed(2)}/mo<br><small>${tieredOfferLabel(phone)}</small>`;
       if(r.state === 'tiered_not_offered') return `Tiered not offered for selected activation<br><small>${tieredOfferLabel(phone)}</small>`;
