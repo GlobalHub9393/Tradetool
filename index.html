@@ -2679,13 +2679,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 5.1';
+  const VERSION = 'Version 5.2';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 5.1', month:'December 2026', updated:'12/21/2026' };
+  let releaseInfo = { version:'Version 5.2', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
@@ -6352,6 +6352,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     el('quoteViewNote').hidden=!supported||(quoteView==='credit'&&r.state!=='tiered_final');viewQuote.hidden=!ready;
     if(!ready){clearTimeout(quoteAutoTimer);if(quoteDialog.open)closeQuotePopup();return;}
     if(!quoteUiReady||quoteAutoOpened||quoteDialog.open)return;
+    if(!window.matchMedia('(max-width:767px)').matches)return; // auto pop-up on phones only; View quote button elsewhere
     clearTimeout(quoteAutoTimer);
     // Wait for the last selection to settle; manual numeric entry is never interrupted mid-typing.
     quoteAutoTimer=setTimeout(()=>{
