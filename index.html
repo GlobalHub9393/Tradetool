@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
-<title>Global Trade Tool — 5.0.9</title>
+<title>Global Trade Tool — 5.0.10</title>
 <script defer src="/gtt-analytics.js"></script>
 <script defer src="/gtt-customer-tools.js?v=standalone-record"></script>
 <script defer src="/gtt-bundles.js"></script>
@@ -1669,11 +1669,29 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 .paper-foot{font-size:11.5px;font-style:italic;opacity:.75;line-height:1.55}
 @media(max-width:767px){.paper-cols{columns:1}.paper-grid{grid-template-columns:1fr}.paper-dateline span:nth-child(2){display:none}}
 </style>
+<style>
+.gtt-paper{background:#f7f1e3!important;color:#141210!important;padding:26px 22px 34px!important;border-radius:4px;box-shadow:0 18px 50px rgba(0,0,0,.45);background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1px);background-size:5px 5px}
+.gtt-paper .v4-back{color:#141210}
+.paper-ticker{background:#141210;color:#f7f1e3;font:800 11px -apple-system,sans-serif;letter-spacing:.12em;padding:8px 10px;margin:-6px -6px 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paper-title{font-family:'Playfair Display',Georgia,serif;font-weight:900;text-transform:uppercase}
+.paper-byline{font:700 10.5px -apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #141210;border-bottom:1px solid #141210;padding:6px 0;margin-bottom:12px}
+.paper-cols p:first-child::first-letter{font-size:52px;line-height:.85;float:left;padding:4px 8px 0 0;font-weight:900}
+.paper-pull{font-size:clamp(22px,5vw,32px);font-style:italic;font-weight:700;text-align:center;line-height:1.25;margin:6px 10% 22px;padding:16px 0;border-top:3px double #141210;border-bottom:3px double #141210}
+.paper-grid{column-rule:1px solid #141210}
+.paper-story{border-top:3px solid #141210;padding-top:12px}
+.paper-classifieds{border:2px solid #141210;padding:14px 16px;margin-bottom:18px;background:rgba(255,255,255,.35)}
+.paper-classifieds h3{margin:0 0 8px;text-transform:uppercase;letter-spacing:.14em;font-size:15px;text-align:center}
+.paper-classifieds p{font-size:13px;line-height:1.65;margin:0}
+#v4NewsLive .v4-newsitem{border-left:none!important;border-bottom:1px solid #141210;color:#141210}
+#v4NewsLive .v4-promo{background:rgba(255,255,255,.45)!important;border-left:3px solid #141210!important;color:#141210}
+#v4NewsLive .v4-date{color:#b02a2a!important}
+#v4NewsLive a,#v4NewsLive summary{color:#8a1f1f}
+</style>
 </head>
 <body>
 
 <div id="v4Shell" class="v4-shell">
-  <header class="v4-brand"><div class="v4-brandrow"><div><div class="v4-kicker">AT&amp;T Authorized Retail</div><div class="v4-title"><h1>Global Trade Tool</h1><span id="v4DbDot" class="v4-db" title="Checking Supabase"></span></div><div class="v4-sub">Trade values, quotes and sales tools in one place.</div></div><div class="v4-ver">LIVE VERSION<strong id="v4Version">5.0.9</strong></div></div></header>
+  <header class="v4-brand"><div class="v4-brandrow"><div><div class="v4-kicker">AT&amp;T Authorized Retail</div><div class="v4-title"><h1>Global Trade Tool</h1><span id="v4DbDot" class="v4-db" title="Checking Supabase"></span></div><div class="v4-sub">Trade values, quotes and sales tools in one place.</div></div><div class="v4-ver">LIVE VERSION<strong id="v4Version">5.0.10</strong></div></div></header>
   <nav class="v4-topnav"><div class="v4-topnav-inner"><button class="v4-navbtn active" data-v4go="home">Home</button><button class="v4-navbtn" data-v4go="trade">Trade Tool</button><button class="v4-navbtn" data-v4more>More</button></div></nav>
   <div class="v4-launch" data-v4go="news"><div><b>Apple Promo Updates</b><span>Duo is now available</span></div><em>View →</em></div>
   <section id="v4Home" class="v4-page active v4-home"><div class="v4-homeintro"><h2>What do you need?</h2><p>Build a full quote, create a trade-in record, or calculate sales tax.</p></div><div class="v4-lane" data-v4go="trade"><div class="v4-num">01</div><div class="v4-copy"><h3>Trade Tool</h3><p>The original GTT workflow with plans, activation type, device, trade value and current promotional result.</p><div class="v4-hint"><span>Full Quote</span><span>Current Promos</span><span>Exact Eligibility</span></div></div><div class="v4-arrow">›</div></div><button type="button" class="v4-lane" data-v4go="record"><div class="v4-num">02</div><div class="v4-copy"><h3>Trade-In Record</h3><p>Create and track trade-in records by store. Follow pending phones, received trades, and 40-day deadlines.</p><div class="v4-hint"><span>Standalone</span><span>40-Day Tracker</span></div></div><div class="v4-arrow">›</div></button><button type="button" class="v4-lane" data-v4go="tax"><div class="v4-num">03</div><div class="v4-copy"><h3>Sales Tax Calculator</h3><p>Add phones, tablets, and watches to calculate the New Jersey sales tax due at checkout.</p><div class="v4-hint"><span>Multiple Devices</span><span>Browns Mills UEZ</span></div></div><div class="v4-arrow">›</div></button><button type="button" class="v4-lane" data-v4tool="faq"><div class="v4-num">04</div><div class="v4-copy"><h3>FAQ / Help</h3><p>Next Up vs Anytime, Dec 22 rules, any-condition floors, and what stops credits.</p><div class="v4-hint"><span>Searchable</span><span>Plain Answers</span></div></div><div class="v4-arrow">›</div></button></section>
@@ -1694,28 +1712,28 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 <section id="v4QuoteHelp" class="v4-page v4-section"><button class="v4-back" data-v4go="home">← Home</button><h2>How quotes work</h2><p class="v4-sectionlead">Understand the two views of the same device quote.</p><div class="quote-help-card"><h3>Eligible Credit</h3><p>The default view shows the total promotional bill credit for the selected device, plan, trade, and condition. A <strong>$930 credit</strong> is spread over 36 months; it is not an upfront cash payment.</p></div><div class="quote-help-card"><h3>Monthly Payment</h3><p>Shows the estimated monthly device installment after applicable promotional credits. It excludes service, sales tax, fees, insurance, Next Up, and other charges.</p><p>Switching views changes the displayed amount. It does not change your selections or eligibility.</p></div><div class="quote-help-card"><h3>Tiered monthly-price offers</h3><p>Some offers discount the monthly device price without a separate trade-credit award. Eligible Credit shows <strong>$0 separate trade promo credit</strong>; Monthly Payment shows the tiered offer price. Any one-time trade value is shown separately.</p></div><div class="quote-help-card"><h3>Your quote card</h3><p>The completed quote opens once in a popup. Close it with × to return the same card to the page. View quote opens it again. Offer Details shows the price breakdown and requirements.</p></div><div class="quote-help-card"><h3>Before completing the sale</h3><p>Confirm eligibility and final amounts in OPUS/CCKM. Credits may take 1–3 bill cycles to begin. The sales tax calculator estimates tax only; down payments and other checkout charges are separate.</p></div></section>
   <section id="v4News" class="v4-page v4-section gtt-paper">
   <button class="v4-back" data-v4go="home">← Home</button>
-  <div class="paper-masthead"><div class="paper-kicker">Global Wireless · Cinnaminson Edition</div><h2 class="paper-title">The Promo Post</h2><div class="paper-dateline"><span>December 21, 2026</span><span>All the offers fit to quote</span><span>Verify in OPUS/CCKM</span></div></div>
+  <div class="paper-ticker">BREAKING · 18 PRO UPGRADES ONLY FROM DEC 22 · ANY PIXEL ANY CONDITION $1,150 · S26 EXTRA TRADE $800 NOT $1,000 · FIRSTNET EXTRA = PREMIUM TIER ·</div><div class="paper-masthead"><div class="paper-kicker">Global Wireless · Cinnaminson Edition</div><h2 class="paper-title">The Promo Post</h2><div class="paper-dateline"><span>December 21, 2026</span><span>All the offers fit to quote</span><span>Verify in OPUS/CCKM</span></div></div>
   <div id="v4NewsLive" aria-live="polite"></div>
   <article class="paper-lead">
     <div class="paper-eyebrow">Top Story · Effective December 22</div>
     <h3>18 Pro Returns to Trade-In — Upgrades Only</h3>
-    <p class="paper-dek">After ten days in tiered exile, the iPhone 18 Pro rejoins the trade-in and Next Up offers Tuesday. New lines need not apply: they stay on tiered pricing.</p>
+    <div class="paper-byline">By the Cinnaminson Desk · Staff Reports</div><p class="paper-dek">After ten days in tiered exile, the iPhone 18 Pro rejoins the trade-in and Next Up offers Tuesday. New lines need not apply: they stay on tiered pricing.</p>
     <div class="paper-cols">
       <p><b>Upgrades</b> get up to <b>$1,200</b> on Premium 2.0 / Elite 2.0 with an any-condition iPhone 14 or higher (16e excluded) or $180+ trade value. Extra and Starter top out at $930; Value 2.0 at $500. Legacy Next Up customers get a flat $500; Next Up Anytime follows the same ladders with a $35+ turn-in.</p>
       <p><b>New lines</b> stay tiered: 256GB $0/mo, 512GB $5.99, 1TB $11.99, 2TB $17.99, with no trade promo credit. The 18 Pro upgrade tiered price ($4.99/mo) ends Monday night. Any iPhone in any condition, Find My off, still floors at $350 on eligible unlimited plans.</p>
     </div>
   </article>
-  <div class="paper-grid">
+  <blockquote class="paper-pull">"Any iPhone, any condition — $350 floor. Find My off."</blockquote><div class="paper-grid">
     <article class="paper-story"><div class="paper-eyebrow">Apple</div><h3>Pro Max &amp; Duo Hold at $1,200</h3><p>18 Pro Max and Duo unchanged both activations: $180+ or any-condition 14+ for $1,200 Premium, $930 Extra/Starter, $500 Value, $350 floor. iPhone 17: $930 at $130+ or any-condition 14+, $500 Value. Air and 17e tiered dropped Dec 9 — Air 256GB $0 new / $4.99 upgrade; 17e the same. 17 Pro from $9.99 new, Pro Max from $14.99 new.</p></article>
     <article class="paper-story"><div class="paper-eyebrow">Samsung</div><h3>Fold8 Tops the Board at $1,900</h3><p>Fold8/Fold8 Ultra with a $290+ trade on Premium reaches $1,900; any-condition Galaxy S22+/Flip4/Fold3 floors at $1,200. S26+/Ultra $1,200 Premium. Watch the S26 base on Extra: trade credit is <b>$800</b>, not $1,000 — the $1,000 figure is Next Up Anytime turn-in only. S26 FE tiered $0 new / $12.99 upgrade; A17 and A57 are new-line-only tiered.</p></article>
     <article class="paper-story"><div class="paper-eyebrow">Pixel &amp; Motorola</div><h3>Any Pixel, Any Condition: $1,150</h3><p>Pixel 11 Pro and Pro XL take any Pixel in any condition for up to $1,150 ($500 on Value); Pro XL reaches $1,350 on Extra/Premium at $95+ trade. Razr Ultra: $1,320 Extra/Premium at $95+, $1,000 Starter. Pixel 11 tiered $0 new / $2.99 upgrade.</p></article>
     <article class="paper-story"><div class="paper-eyebrow">Fine Print</div><h3>What the Credits Require</h3><p>Qualifying unlimited plan, 36-month installment, trade-in within 30 days. Credits start in 1–3 bill cycles and stop if the line leaves the qualifying plan, cancels, or upgrades early. 55+, Value Plus, and Mobile Share don't qualify. Next Up turn-ins must pass condition — no any-condition floors there.</p></article>
   </div>
-  <div class="paper-briefs"><h3>Briefs</h3><ul>
+  <div class="paper-classifieds"><h3>Classifieds</h3><p><b>FOR SALE:</b> Tiered prices, slightly used. Air &amp; 17e $0 new lines. <b>WANTED:</b> Broken Pixels, any year, $1,150 credit. <b>LOST:</b> One $230 floor, last seen Dec 3. Reward: $180.</p></div><div class="paper-briefs"><h3>Briefs</h3><ul>
     <li><b>Dec 4:</b> iPhone Premium floor dropped $230 → $180; iPhone 14/14 Plus now valued at $180.</li>
     <li><b>Nov 20:</b> Any-condition offers opened across iPhone, Galaxy, and Pixel lines.</li>
     <li><b>Plans:</b> FirstNet Extra counts as Premium tier — approved to stay in Tier 1.</li>
-    <li><b>Tool:</b> Version 5.0.9 — Legacy Next Up verified, Beta Tools hidden, FAQ on the home page.</li>
+    <li><b>Tool:</b> Version 5.0.10 — Legacy Next Up verified, Beta Tools hidden, FAQ on the home page.</li>
   </ul></div>
   <p class="paper-foot">The Promo Post is an estimate for quoting. Final eligibility, inventory, and credit amounts are confirmed in OPUS/CCKM. Credits apply monthly over the installment term; taxes on full retail and activation fees are the customer's.</p>
 </section>
@@ -1755,11 +1773,11 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     <div class="header-row">
       <div style="display:flex; flex-direction:column;">
         <div class="eyebrow">AT&amp;T Authorized Retailer</div>
-        <h1>Global Trade Tool <span id="headerMajorVersion" style="font-size:.54em;opacity:.72;vertical-align:middle;">5.0.9</span></h1>
+        <h1>Global Trade Tool <span id="headerMajorVersion" style="font-size:.54em;opacity:.72;vertical-align:middle;">5.0.10</span></h1>
       </div>
       <div style="margin-left:auto; text-align:right;">
         <div class="sub" id="releaseMeta">December 2026 &middot; Last Updated 12/21/2026</div>
-        <div class="version" id="versionBadge" title="Tap 5 times for admin">Version 5.0.9</div>
+        <div class="version" id="versionBadge" title="Tap 5 times for admin">Version 5.0.10</div>
         <button id="toolsOpenBtn" class="admin-open-btn tools-open-btn" type="button">☰ Tools</button>
         <button id="adminOpenBtn" class="admin-open-btn" type="button">Admin</button>
       </div>
@@ -2105,7 +2123,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
       <div><div class="whats-new-kicker">Changes since last update</div><h2 id="whatsNewTitle" class="whats-new-title">What’s New</h2></div>
       <button type="button" id="whatsNewCloseTop" class="admin-btn secondary modal-close-mobile" aria-label="Close What’s New">×</button>
     </div>
-    <div class="whats-new-version" id="whatsNewVersionBadge">Version 5.0.9</div>
+    <div class="whats-new-version" id="whatsNewVersionBadge">Version 5.0.10</div>
     <p class="whats-new-sub">This message appears once per day on this browser, and again when a new version launches.</p>
 
     <div class="whats-new-tabs" role="tablist" aria-label="What's New categories">
@@ -2659,13 +2677,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 5.0.9';
+  const VERSION = 'Version 5.0.10';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 5.0.9', month:'December 2026', updated:'12/21/2026' };
+  let releaseInfo = { version:'Version 5.0.10', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
