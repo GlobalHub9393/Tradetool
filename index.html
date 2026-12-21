@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"/>
-<title>Global Trade Tool — 5.8</title>
+<title>Global Trade Tool — 5.0.8</title>
 <script defer src="/gtt-analytics.js"></script>
 <script defer src="/gtt-customer-tools.js?v=standalone-record"></script>
 <script defer src="/gtt-bundles.js"></script>
@@ -1653,7 +1653,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 <body>
 
 <div id="v4Shell" class="v4-shell">
-  <header class="v4-brand"><div class="v4-brandrow"><div><div class="v4-kicker">AT&amp;T Authorized Retail</div><div class="v4-title"><h1>Global Trade Tool</h1><span id="v4DbDot" class="v4-db" title="Checking Supabase"></span></div><div class="v4-sub">Trade values, quotes and sales tools in one place.</div></div><div class="v4-ver">LIVE VERSION<strong id="v4Version">5.8</strong></div></div></header>
+  <header class="v4-brand"><div class="v4-brandrow"><div><div class="v4-kicker">AT&amp;T Authorized Retail</div><div class="v4-title"><h1>Global Trade Tool</h1><span id="v4DbDot" class="v4-db" title="Checking Supabase"></span></div><div class="v4-sub">Trade values, quotes and sales tools in one place.</div></div><div class="v4-ver">LIVE VERSION<strong id="v4Version">5.0.8</strong></div></div></header>
   <nav class="v4-topnav"><div class="v4-topnav-inner"><button class="v4-navbtn active" data-v4go="home">Home</button><button class="v4-navbtn" data-v4go="trade">Trade Tool</button><button class="v4-navbtn" data-v4more>More</button></div></nav>
   <div class="v4-launch" data-v4go="news"><div><b>Apple Promo Updates</b><span>Duo is now available</span></div><em>View →</em></div>
   <section id="v4Home" class="v4-page active v4-home"><div class="v4-homeintro"><h2>What do you need?</h2><p>Build a full quote, create a trade-in record, or calculate sales tax.</p></div><div class="v4-lane" data-v4go="trade"><div class="v4-num">01</div><div class="v4-copy"><h3>Trade Tool</h3><p>The original GTT workflow with plans, activation type, device, trade value and current promotional result.</p><div class="v4-hint"><span>Full Quote</span><span>Current Promos</span><span>Exact Eligibility</span></div></div><div class="v4-arrow">›</div></div><button type="button" class="v4-lane" data-v4go="record"><div class="v4-num">02</div><div class="v4-copy"><h3>Trade-In Record</h3><p>Create and track trade-in records by store. Follow pending phones, received trades, and 40-day deadlines.</p><div class="v4-hint"><span>Standalone</span><span>40-Day Tracker</span></div></div><div class="v4-arrow">›</div></button><button type="button" class="v4-lane" data-v4go="tax"><div class="v4-num">03</div><div class="v4-copy"><h3>Sales Tax Calculator</h3><p>Add phones, tablets, and watches to calculate the New Jersey sales tax due at checkout.</p><div class="v4-hint"><span>Multiple Devices</span><span>Browns Mills UEZ</span></div></div><div class="v4-arrow">›</div></button><button type="button" class="v4-lane" data-v4tool="faq"><div class="v4-num">04</div><div class="v4-copy"><h3>FAQ / Help</h3><p>Next Up vs Anytime, Dec 22 rules, any-condition floors, and what stops credits.</p><div class="v4-hint"><span>Searchable</span><span>Plain Answers</span></div></div><div class="v4-arrow">›</div></button></section>
@@ -1783,11 +1783,11 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     <div class="header-row">
       <div style="display:flex; flex-direction:column;">
         <div class="eyebrow">AT&amp;T Authorized Retailer</div>
-        <h1>Global Trade Tool <span id="headerMajorVersion" style="font-size:.54em;opacity:.72;vertical-align:middle;">5.8</span></h1>
+        <h1>Global Trade Tool <span id="headerMajorVersion" style="font-size:.54em;opacity:.72;vertical-align:middle;">5.0.8</span></h1>
       </div>
       <div style="margin-left:auto; text-align:right;">
         <div class="sub" id="releaseMeta">December 2026 &middot; Last Updated 12/21/2026</div>
-        <div class="version" id="versionBadge" title="Tap 5 times for admin">Version 5.8</div>
+        <div class="version" id="versionBadge" title="Tap 5 times for admin">Version 5.0.8</div>
         <button id="toolsOpenBtn" class="admin-open-btn tools-open-btn" type="button">☰ Tools</button>
         <button id="adminOpenBtn" class="admin-open-btn" type="button">Admin</button>
       </div>
@@ -2133,7 +2133,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
       <div><div class="whats-new-kicker">Changes since last update</div><h2 id="whatsNewTitle" class="whats-new-title">What’s New</h2></div>
       <button type="button" id="whatsNewCloseTop" class="admin-btn secondary modal-close-mobile" aria-label="Close What’s New">×</button>
     </div>
-    <div class="whats-new-version" id="whatsNewVersionBadge">Version 5.8</div>
+    <div class="whats-new-version" id="whatsNewVersionBadge">Version 5.0.8</div>
     <p class="whats-new-sub">This message appears once per day on this browser, and again when a new version launches.</p>
 
     <div class="whats-new-tabs" role="tablist" aria-label="What's New categories">
@@ -2687,13 +2687,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 5.8';
+  const VERSION = 'Version 5.0.8';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 5.8', month:'December 2026', updated:'12/21/2026' };
+  let releaseInfo = { version:'Version 5.0.8', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
