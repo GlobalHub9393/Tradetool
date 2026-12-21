@@ -1677,9 +1677,19 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
   </article>
   <div id="v4NewsPromoFallback">
   <article class="v4-newsitem">
+    <div class="v4-date">Effective December 22</div><h3>iPhone 18 Pro trade offer returns — upgrades only</h3>
+    <div class="v4-promo-grid">
+      <div class="v4-promo"><b>Upgrade — up to $1,200</b><span>Any-condition iPhone 14 or higher (excl. 16e) or $180+ trade value on Premium 2.0 / Elite 2.0. Extra/Starter up to $930, Value 2.0 up to $500.</span></div>
+      <div class="v4-promo"><b>New line — tiered</b><span>256GB $0/mo, 512GB $5.99/mo, 1TB $11.99/mo, 2TB $17.99/mo. No trade promo credit on new lines.</span></div>
+      <div class="v4-promo"><b>Any-condition iPhone — $350 floor</b><span>Any iPhone in any condition (Find My off) gets at least $350 on eligible unlimited plans toward 18 Pro / Pro Max / Duo / iPhone 17.</span></div>
+      <div class="v4-promo"><b>Android</b><span>Pixel 11 Pro / Pro XL: any Pixel any condition up to $1,150. Galaxy S26 Extra trade credit up to $800 ($1,000 Next Up Anytime turn-in).</span></div>
+    </div>
+    <p class="v4-table-note">18 Pro upgrade tiered pricing ends 12/21. Verify offer and inventory in CCKM/OPUS before quoting; trade credits apply over installments.</p>
+  </article>
+  <article class="v4-newsitem">
     <div class="v4-date">Available now · Released October 23</div><h3>iPhone Duo — up to $1,200 trade credit</h3>
     <div class="v4-promo-grid">
-      <div class="v4-promo"><b>Premium 2.0 — $1,200</b><span>$230+ condition-adjusted trade value. $130–$229.99 gets $930.</span></div>
+      <div class="v4-promo"><b>Premium 2.0 — $1,200</b><span>$180+ condition-adjusted trade value. $130–$179.99 gets $930.</span></div>
       <div class="v4-promo"><b>Extra / Starter — $930</b><span>$130+ condition-adjusted trade value.</span></div>
       <div class="v4-promo"><b>Value 2.0 — $500</b><span>$130+ condition-adjusted trade value.</span></div>
       <div class="v4-promo"><b>Eligible unlimited — $350</b><span>$35–$129.99 condition-adjusted trade value; plan eligibility applies.</span></div>
@@ -1687,12 +1697,12 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     <p class="v4-table-note">Duo is now available. Verify offer and inventory in CCKM/OPUS before quoting; trade credits apply over installments.</p>
   </article>
   <article class="v4-newsitem">
-    <div class="v4-date">Effective October 9</div><h3>iPhone promo quick guide</h3>
+    <div class="v4-date">Effective December 4</div><h3>iPhone promo quick guide</h3>
     <div class="v4-promo-grid">
-      <div class="v4-promo"><b>Premium / Elite — up to $1,200</b><span>iPhone 18 Pro / Pro Max with $230+ condition-adjusted trade-in / turn-in value. $130–$229.99 qualifies for $930.</span></div>
+      <div class="v4-promo"><b>Premium / Elite — up to $1,200</b><span>iPhone 18 Pro / Pro Max with $180+ condition-adjusted trade-in / turn-in value. $130–$179.99 qualifies for $930.</span></div>
       <div class="v4-promo"><b>Extra / Starter — up to $930</b><span>iPhone 18 Pro / Pro Max or iPhone 17 with $130+ condition-adjusted trade value.</span></div>
       <div class="v4-promo"><b>Value 2.0 — up to $500</b><span>iPhone 18 Pro / Pro Max or iPhone 17 with $130+ condition-adjusted trade value.</span></div>
-      <div class="v4-promo"><b>Eligible unlimited — up to $350</b><span>$35–$129.99 condition-adjusted trade value. The any-condition iPhone exception has ended.</span></div>
+      <div class="v4-promo"><b>Eligible unlimited — up to $350</b><span>$35–$129.99 condition-adjusted trade value. Any-condition iPhone floors at $350; iPhone 14+ (excl. 16e) any condition qualifies for upper tiers.</span></div>
     </div>
     <details><summary>10/23 confirmed price updates</summary><ul>
       <li><b>iPhone Air:</b> 256GB $0.99 new / $5.99 upgrade; 512GB $6.99 / $11.99; 1TB $12.99 / $17.99.</li>
@@ -1920,7 +1930,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
           <button class="chip qchip" data-v="130">$130</button>
           <button class="chip qchip" data-v="200">$200</button>
           <button class="chip qchip" data-v="180">$180</button>
-          <button class="chip qchip" data-v="230">$230</button>
+          <button class="chip qchip" data-v="180">$180</button>
           <button class="chip qchip" data-v="290">$290</button>
           <button class="chip qchip" data-v="400">$400+</button>
         </div>
@@ -2643,13 +2653,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 4.9';
+  const VERSION = 'Version 5.0';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 4.0', month:'September 2026', updated:'9/3/2026' };
+  let releaseInfo = { version:'Version 5.0', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
@@ -2672,6 +2682,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     const now = new Date();
     return phone.tieredPriceRows.filter(r=>{
       if(r.active===false) return false;
+      if(phone.name==='iPhone 18 Pro' && r.activation_type==='upgrade' && Date.now()>=Date.parse('2026-12-22T05:00:00Z')) return false;
       if(r.starts_at && now < new Date(r.starts_at)) return false;
       if(r.ends_at && now >= new Date(r.ends_at)) return false;
       const segs = Array.isArray(r.eligible_segments) ? r.eligible_segments : ['consumer','cru','firstnet'];
@@ -2816,9 +2827,9 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     { id:'ip17-512', name:'iPhone 17', storage:'512GB', retail:1029.99, tieredOffer:false, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:true },
 
     // iPhone Air (256/512/1TB) — category iphoneBase
-    { id:'ipair', name:'iPhone Air', storage:'256GB', retail:1099.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:9.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
-    { id:'ipair-512', name:'iPhone Air', storage:'512GB', retail:1299.99, tieredOffer:true, tieredMonthlyNew:11.99, tieredMonthlyUpgrade:15.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
-    { id:'ipair-1tb', name:'iPhone Air', storage:'1TB', retail:1699.99, tieredOffer:true, tieredMonthlyNew:17.99, tieredMonthlyUpgrade:21.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
+    { id:'ipair', name:'iPhone Air', storage:'256GB', retail:1099.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:4.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
+    { id:'ipair-512', name:'iPhone Air', storage:'512GB', retail:1299.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:10.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
+    { id:'ipair-1tb', name:'iPhone Air', storage:'1TB', retail:1699.99, tieredOffer:true, tieredMonthlyNew:11.99, tieredMonthlyUpgrade:16.99, promoCategory:"iphoneAir", active:true, sellable:true, tradePromoEligible:false },
 
     // iPhone Duo — preorder/promo begins 10/16/2026; retail availability 10/23/2026.
     { id:'iphoneduo', name:'iPhone Duo', storage:'256GB', retail:1999.99, tieredOffer:false, promoCategory:"iphoneDuo", active:true, sellable:true, availableFrom:'2026-10-16T04:00:00Z', tradePromoEligible:true },
@@ -2869,23 +2880,23 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
     // Searchable tiered-offer devices confirmed against the 7/27/2026 eligible-device list.
     // iPhone 17e — 10/9/2026: 256GB $5.99 new / $7.99 upgrade; 512GB pending detailed guide.
-    { id:'i17e-256', name:'iPhone 17e', storage:'256GB', retail:699.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:7.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
-    { id:'i17e-512', name:'iPhone 17e', storage:'512GB', retail:899.99, tieredOffer:true, tieredMonthlyNew:undefined, tieredMonthlyUpgrade:undefined, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
+    { id:'i17e-256', name:'iPhone 17e', storage:'256GB', retail:699.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:4.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
+    { id:'i17e-512', name:'iPhone 17e', storage:'512GB', retail:899.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:10.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
 
     // S25 FE: New Line only — no upgrade tiered price
     { id:'s25fe', name:'Galaxy S25 FE', storage:'128GB', retail:649.99, tieredOffer:false, tieredMonthlyNew:null, tieredMonthlyUpgrade:null, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
     // Galaxy A17 5G — upgrade tiered offer ended 7/1. New line $0/mo only going forward.
-    { id:'a17', name:'Galaxy A17 5G', storage:'', retail:249.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:null, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
-    { id:'a37', name:'Galaxy A37', storage:'', retail:449.99, tieredOffer:true, tieredMonthlyNew:2.99, tieredMonthlyUpgrade:9.99, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
+    { id:'a17', name:'Galaxy A17 5G', storage:'', retail:269.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:null, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
+    { id:'a37', name:'Galaxy A37', storage:'', retail:489.99, tieredOffer:true, tieredMonthlyNew:2.99, tieredMonthlyUpgrade:9.99, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
     // Galaxy A57 5G — effective 8/7/2026: $5.99 new line / $10.99 upgrade + Next Up Anytime tiered upgrade.
-    { id:'a57', name:'Galaxy A57 5G', storage:'128GB', retail:449.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:10.99, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
+    { id:'a57', name:'Galaxy A57 5G', storage:'128GB', retail:599.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:null, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
 
     { id:'pxl10-128', name:'Pixel 10', storage:'128GB', retail:849.99, tieredOffer:false, tieredMonthlyNew:null, tieredMonthlyUpgrade:null, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
     { id:'pxl10a', name:'Pixel 10a', storage:'128GB', retail:519.99, tieredOffer:true, tieredMonthlyNew:8.99, tieredMonthlyUpgrade:8.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
 
     { id:'razrplus', name:'moto razr+ (2026)', storage:'256GB', retail:1044.99, tieredOffer:true, tieredMonthlyNew:9.99, tieredMonthlyUpgrade:12.99, promoCategory:"razr", active:true, sellable:true, tradePromoEligible:true },
-    { id:'moto-g-2026', name:'moto g (2026)', storage:'128GB', retail:239.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:4.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
-    { id:'moto-edge-2026', name:'moto edge (2026)', storage:'128GB', retail:504.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:10.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
+    { id:'moto-g-2026', name:'moto g (2026)', storage:'128GB', retail:262.99, tieredOffer:true, tieredMonthlyNew:0, tieredMonthlyUpgrade:4.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
+    { id:'moto-edge-2026', name:'moto edge (2026)', storage:'128GB', retail:529.99, tieredOffer:true, tieredMonthlyNew:5.99, tieredMonthlyUpgrade:10.99, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false },
 
     // iPhone 16 — Updated 7/2/2026: all tiers now flat new/upgrade
     // 128GB $7.99 (was $2.99 new/$7.99 upgrade), 256GB $12.99 (was $7.99/$12.99), 512GB $17.99 (was $12.99/$17.99)
@@ -2902,14 +2913,14 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     { id:'s25edge-512', name:'Galaxy S25 Edge', storage:'512GB', retail:1219.99, tieredOffer:false, tieredMonthlyNew:null, tieredMonthlyUpgrade:null, promoCategory:"samsung", active:true, sellable:true, tradePromoEligible:false },
 
     // amiGO Jr. Phone — $2.99/mo on a new line.
-    { id:'amigojr', name:'amiGO Jr. Phone', storage:'128GB', retail:259.99, tieredOffer:true, tieredMonthlyNew:2.99, tieredMonthlyUpgrade:null, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false }
+    { id:'amigojr', name:'amiGO Jr. Phone', storage:'128GB', retail:279.99, tieredOffer:true, tieredMonthlyNew:3.99, tieredMonthlyUpgrade:null, promoCategory:"iphoneBase", active:true, sellable:true, tradePromoEligible:false }
   ];
 
   PHONES.push({id:'s26fe',name:'Galaxy S26 FE',storage:"128GB",retail:699.99,tieredOffer:true,tieredMonthlyNew:2.99,tieredMonthlyUpgrade:12.99,promoCategory:"samsung",active:true,sellable:true});
 
   // Confirmed ARC 10/22 guide: preserve current prices until midnight Eastern on 10/23.
   const OCT23_PROMO_START=Date.parse('2026-10-23T04:00:00Z');
-  const OCT23_SAVED_TIERS=[{"id":16,"promotion_id":17,"device_key":"a17","activation_type":"new_line","monthly_price":"0.00","starts_at":null,"ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":15,"promotion_id":17,"device_key":"a17","activation_type":"upgrade","monthly_price":null,"starts_at":null,"ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":12,"promotion_id":15,"device_key":"i17e-256","activation_type":"new_line","monthly_price":"5.99","starts_at":"2026-10-09T04:00:00.000Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":11,"promotion_id":15,"device_key":"i17e-256","activation_type":"upgrade","monthly_price":"7.99","starts_at":"2026-10-09T04:00:00.000Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":77,"promotion_id":13,"device_key":"ipair","activation_type":"new_line","monthly_price":"5.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":78,"promotion_id":13,"device_key":"ipair","activation_type":"upgrade","monthly_price":"9.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":81,"promotion_id":13,"device_key":"ipair-1tb","activation_type":"new_line","monthly_price":"17.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":82,"promotion_id":13,"device_key":"ipair-1tb","activation_type":"upgrade","monthly_price":"21.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":79,"promotion_id":13,"device_key":"ipair-512","activation_type":"new_line","monthly_price":"11.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":80,"promotion_id":13,"device_key":"ipair-512","activation_type":"upgrade","monthly_price":"15.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"device_key":"ipair","promotion_id":13,"activation_type":"new_line","monthly_price":0.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair","promotion_id":13,"activation_type":"upgrade","monthly_price":5.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair-512","promotion_id":13,"activation_type":"new_line","monthly_price":6.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-512","promotion_id":13,"activation_type":"upgrade","monthly_price":11.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":12.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":17.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-512","promotion_id":15,"activation_type":"new_line","monthly_price":11.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-512","promotion_id":15,"activation_type":"upgrade","monthly_price":13.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-512","promotion_id":13,"activation_type":"new_line","monthly_price":20.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-512","promotion_id":13,"activation_type":"upgrade","monthly_price":25.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":26.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":31.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":31.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":36.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-2tb","promotion_id":13,"activation_type":"new_line","monthly_price":37.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-2tb","promotion_id":13,"activation_type":"upgrade","monthly_price":42.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"a17","promotion_id":17,"activation_type":"upgrade","monthly_price":4.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"s26-512","promotion_id":26,"activation_type":"upgrade","monthly_price":22.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":5.99,"eligible_segments":["consumer"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":1.99,"eligible_segments":["cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair","promotion_id":13,"activation_type":"new_line","monthly_price":0,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"ipair","promotion_id":13,"activation_type":"upgrade","monthly_price":4.99,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":0,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"i17e-256","promotion_id":15,"activation_type":"upgrade","monthly_price":4.99,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]}];
+  const OCT23_SAVED_TIERS=[{"id":16,"promotion_id":17,"device_key":"a17","activation_type":"new_line","monthly_price":"0.00","starts_at":null,"ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":15,"promotion_id":17,"device_key":"a17","activation_type":"upgrade","monthly_price":null,"starts_at":null,"ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":12,"promotion_id":15,"device_key":"i17e-256","activation_type":"new_line","monthly_price":"5.99","starts_at":"2026-10-09T04:00:00.000Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":11,"promotion_id":15,"device_key":"i17e-256","activation_type":"upgrade","monthly_price":"7.99","starts_at":"2026-10-09T04:00:00.000Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":77,"promotion_id":13,"device_key":"ipair","activation_type":"new_line","monthly_price":"5.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":78,"promotion_id":13,"device_key":"ipair","activation_type":"upgrade","monthly_price":"9.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":81,"promotion_id":13,"device_key":"ipair-1tb","activation_type":"new_line","monthly_price":"17.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":82,"promotion_id":13,"device_key":"ipair-1tb","activation_type":"upgrade","monthly_price":"21.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":79,"promotion_id":13,"device_key":"ipair-512","activation_type":"new_line","monthly_price":"11.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"id":80,"promotion_id":13,"device_key":"ipair-512","activation_type":"upgrade","monthly_price":"15.99","starts_at":"2026-09-12T01:54:19.077Z","ends_at":"2026-10-23T04:00:00Z","eligible_segments":["consumer","cru","firstnet"]},{"device_key":"ipair","promotion_id":13,"activation_type":"new_line","monthly_price":0.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair","promotion_id":13,"activation_type":"upgrade","monthly_price":5.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair-512","promotion_id":13,"activation_type":"new_line","monthly_price":5.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-512","promotion_id":13,"activation_type":"upgrade","monthly_price":10.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":11.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ipair-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":16.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-512","promotion_id":15,"activation_type":"new_line","monthly_price":5.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-512","promotion_id":15,"activation_type":"upgrade","monthly_price":10.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-512","promotion_id":13,"activation_type":"new_line","monthly_price":20.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-512","promotion_id":13,"activation_type":"upgrade","monthly_price":25.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":26.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17p-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":31.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-1tb","promotion_id":13,"activation_type":"new_line","monthly_price":31.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-1tb","promotion_id":13,"activation_type":"upgrade","monthly_price":36.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-2tb","promotion_id":13,"activation_type":"new_line","monthly_price":37.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"ip17pm-2tb","promotion_id":13,"activation_type":"upgrade","monthly_price":42.99,"eligible_segments":["consumer","cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"a17","promotion_id":17,"activation_type":"upgrade","monthly_price":4.99,"eligible_segments":["consumer","cru","firstnet"],"active":false,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"s26-512","promotion_id":26,"activation_type":"upgrade","monthly_price":22.99,"eligible_segments":["consumer","cru","firstnet"],"active":false,"starts_at":"2026-10-23T04:00:00Z","ends_at":null},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":5.99,"eligible_segments":["consumer"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":1.99,"eligible_segments":["cru","firstnet"],"active":true,"starts_at":"2026-10-23T04:00:00Z","ends_at":"2026-12-09T05:00:00Z"},{"device_key":"ipair","promotion_id":13,"activation_type":"new_line","monthly_price":0,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"ipair","promotion_id":13,"activation_type":"upgrade","monthly_price":4.99,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"i17e-256","promotion_id":15,"activation_type":"new_line","monthly_price":0,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]},{"device_key":"i17e-256","promotion_id":15,"activation_type":"upgrade","monthly_price":4.99,"starts_at":"2026-12-09T05:00:00Z","ends_at":null,"active":true,"eligible_segments":["consumer","cru","firstnet"]}];
   for(const phone of PHONES){
     const rows=OCT23_SAVED_TIERS.filter(r=>r.device_key===phone.id);
     if(rows.length){phone.tieredPriceRows=rows;phone.tieredOffer=true;}
@@ -2945,6 +2956,10 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
   const DEC4_START = Date.parse('2026-12-04T05:00:00Z');
   function dec4Active(){ return Date.now() >= DEC4_START; }
+  // Dec 22, 2026 midnight Eastern: iPhone 18 Pro trade/Next Up Anytime offer returns for upgrades only;
+  // 18 Pro upgrade tiered pricing ends (last day 12/21). New lines stay tiered.
+  const DEC22_START = Date.parse('2026-12-22T05:00:00Z');
+  function dec22Active(){ return Date.now() >= DEC22_START; }
   function catalogTradeValue(row){
     const isRevalued = row.brand === 'Apple' && /^iPhone 14(?: Plus)?$/i.test(row.model);
     if(dec4Active() && isRevalued && !(Date.parse(row.updated_at) > DEC4_START)) return 180;
@@ -3931,7 +3946,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     },
     s26base:{
       premium:[{min:95,credit:1000},{min:35,credit:1000}],
-      extra:[{min:95,credit:1000},{min:35,credit:800}],
+      extra:[{min:95,credit:800},{min:35,credit:800}],
       starter:[{min:95,credit:800},{min:35,credit:800}],
       value:[{min:35,credit:500}]
     },
@@ -3979,6 +3994,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     return 1;
   }
   function nov20AnyConditionFloor(plan,phone){
+    if(state.nextUp)return 0; // Turn-in value must qualify; any-condition floors are trade-in only.
     if(!nov20Active()||!nov20AnyConditionEligible())return 0;
     const kind=nov20PromoClass(phone),value=state.tradeDevice;
     if(kind==='iphoneHigh'||kind==='iphone17'){
@@ -3992,6 +4008,8 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
           if(plan === 'premium' && kind === 'iphoneHigh') return 1200;
           if(['premium','extra','starter'].includes(plan)) return 930;
         }
+        // Any-condition iPhone (incl. older models and 16e/17e) floors at $350 on any eligible unlimited plan.
+        if(String(value.brand).toLowerCase() === 'apple') return 350;
       }
       const level=nov20AppleLevel();
       if(!level)return 0;
@@ -4008,13 +4026,16 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
       const entry=ladders.find(t=>t.min<=minValue);
       return entry?entry.credit:0;
     }
-    if(kind==='pixel11Pro'&&String(value?.brand||'').toLowerCase()==='google'){
+    if((kind==='pixel11Pro'||kind==='pixel11XL')&&String(value?.brand||'').toLowerCase()==='google'){
       return plan==='value'?500:1150;
     }
-    // Pixel 11 Pro XL announcement is $95/$35 trade-value based; NO ANY CONDITION shortcut.
     return 0;
   }
   function promoLadderFor(plan,cat,phone){
+    // Galaxy S26 on Extra: $800 regular trade-in, $1,000 Next Up Anytime turn-in at $95+.
+    if(state.nextUp && nov20PromoClass(phone)==='s26base' && plan==='extra'){
+      return [{min:95,credit:1000},{min:35,credit:800}];
+    }
     if(dec4Active() && nov20PromoClass(phone)==='iphoneHigh' && plan==='premium'){
       return [{min:180,credit:1200},{min:130,credit:930},{min:35,credit:350}];
     }
@@ -4059,7 +4080,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
   };
   const isPixelCat = c => Object.prototype.hasOwnProperty.call(PIXEL_FLOORS, c);
   function pixelFloor(cat, plan){
-    if(nov20Active() && cat==='pixel11XL')return 0; // November 20 Pro XL is trade-value qualified.
+    if(nov20Active() && cat==='pixel11XL')return nov20AnyConditionFloor(plan,state.phone);
     if(nov20Active() && cat==='pixel11Pro')return nov20AnyConditionFloor(plan,state.phone);
     return (PIXEL_FLOORS[cat] && PIXEL_FLOORS[cat][plan]) || 0;
   }
@@ -4310,6 +4331,14 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
         if(nextCredit > 0) return { state:'nextup_promo', credit: nextCredit, monthly: (Math.ceil(nextCredit/36*100)/100).toFixed(2) };
         return { state:'nextup_not_eligible' };
       }
+      // iPhone 18 Pro is out of the Next Up Anytime premium offer until 12/22; before then it uses tiered upgrade pricing.
+      if(state.phone.name === 'iPhone 18 Pro' && !dec22Active()){
+        const val = tieredPriceFor(state.phone,'upgrade');
+        if(val !== undefined && val !== null){
+          const total = Math.round(Number(val) * 36 * 100)/100;
+          return { state:'tiered_final', monthly:Number(val), total:total, showAction:false, viaNextUp:true };
+        }
+      }
       // Next Up Anytime at 33%+ follows the normal promo path below.
       // The current phone is a turn-in. Its value can determine promo qualification,
       // but it is NOT paid again as a separate one-time bill credit.
@@ -4317,8 +4346,10 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
     const tierPlans = ['premium','extra','starter','value','55plus'];
 
-    const pro18TradeSelected = state.phone.name === 'iPhone 18 Pro' &&
-      (state.nextUp || (!state.noTrade && (state.tradeDevice || state.value != null)));
+    // From 12/22 the 18 Pro trade offer is upgrades only: a trade with New Line chosen stays on tiered pricing
+    // (trade shown as one-time value); Upgrade (or Next Up turn-in) uses the trade ladder. Before 12/22, tiered only.
+    const pro18TradeSelected = state.phone.name === 'iPhone 18 Pro' && dec22Active() &&
+      (state.nextUp || (!state.noTrade && (state.tradeDevice || state.value != null) && state.tierAction === 'upgrade'));
     if(!pro18TradeSelected && hasActiveTieredOffer(state.phone) && tierPlans.includes(state.plan)&&useOct23S26Tier(state.phone,state.tierAction)){
       const newVal = tieredPriceFor(state.phone,'new');
       const upVal = tieredPriceFor(state.phone,'upgrade');
