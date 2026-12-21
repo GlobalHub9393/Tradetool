@@ -17,7 +17,6 @@
   let active = null;
   let tab = 'watch';
   let chosenWatch = null;
-  let chosenTablet = null;
   let phoneCreditOverride = null; // what-if only, never written to GTTQuote, Supabase or storage
   let creditPanelOpen = false;
 
@@ -47,24 +46,23 @@
     if (offer) {
       const label={apple:'Apple',samsung:'Samsung',google:'Pixel'}[offer.offer.brand]||'Device';
       $('gttBundleBrand').textContent = `Explore potential ${label} bundle offers`;
-      $('gttBundleSub').textContent = offer.offer.tablets.length ? 'Watches, tablets & combinations' : 'Qualifying watch savings';
+      $('gttBundleSub').textContent = 'Qualifying watch savings';
     }
   }
 
   async function loadOffers() {
     try {
-      const response=await fetch(`${SB}/rest/v1/gtt_bundle_offers?select=brand,eligible_phones,watches,tablets,terms,effective_on&active=eq.true&order=brand.asc`,{
+      const response=await fetch(`${SB}/rest/v1/gtt_bundle_offers?select=brand,eligible_phones,watches,terms,effective_on&active=eq.true&order=brand.asc`,{
         method:'GET',headers:{apikey:KEY,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)
       });
       if(!response.ok)throw new Error('HTTP '+response.status);
       const rows=await response.json();
       if(!Array.isArray(rows))throw new Error('Invalid bundle response');
       for (const row of rows) {
-        if(!row?.brand || !Array.isArray(row.eligible_phones)||!Array.isArray(row.watches)||!Array.isArray(row.tablets))continue;
+        if(!row?.brand || !Array.isArray(row.eligible_phones)||!Array.isArray(row.watches))continue;
         const validItem = v => v && typeof v.id==='string' && typeof v.name==='string' && Number.isFinite(Number(v.monthly)) && Number(v.monthly)>=0;
         row.watches=row.watches.filter(validItem);
-        row.tablets=row.tablets.filter(validItem);
-        if(row.watches.length||row.tablets.length)data.set(row.brand,row);
+        if(row.watches.length)data.set(row.brand,row);
       }
     } catch(error) {
       // Fail closed: no old or guessed offer prices displayed if Supabase is unavailable.
@@ -73,8 +71,8 @@
   }
 
   function drawList(type) {
-    const items=(type==='watch'?active.offer.watches:active.offer.tablets);
-    const selected=type==='watch'?chosenWatch:chosenTablet;
+    const items=active.offer.watches;
+    const selected=chosenWatch;
     if(!items.length)return '<p class="gttb-empty">No current bundle options in this category.</p>';
     return `<p class="gttb-list-intro">Select a device to add it to this optional bundle estimate. Tap again to remove it.</p>
       <div class="gttb-list">${items.map(item=>{
@@ -88,20 +86,9 @@
   }
 
   function selectedItem(type) {
-    const items=type==='watch'?active.offer.watches:active.offer.tablets;
-    const id=type==='watch'?chosenWatch:chosenTablet;
+    const items=active.offer.watches;
+    const id=chosenWatch;
     return items.find(o=>o.id===id)||null;
-  }
-
-  function combinedView() {
-    const w=selectedItem('watch'),t=selectedItem('tablet');
-    const choose=(what,label)=>`<button type="button" class="gttb-pick" data-bundle-tab="${what}">+ Choose a ${label}</button>`;
-    return `<p class="gttb-list-intro">Use one qualifying phone for both offers. Device selections stay inside this explorer and never alter the original quote.</p>
-      <div class="gttb-combined">
-        <section><h3>Watch</h3>${w?`<p>${escapeHTML(w.name)} <b>${currency(w.monthly)}/mo</b></p>${choose('watch','different watch')}`:choose('watch','watch')}</section>
-        <section><h3>Tablet</h3>${t?`<p>${escapeHTML(t.name)} <b>${currency(t.monthly)}/mo</b></p>${choose('tablet','different tablet')}`:choose('tablet','tablet')}</section>
-      </div>
-      <p class="gttb-hint">Both a new watch line and a new tablet line must qualify. The triple offer combines separate credits, not an extra discount on the phone.</p>`;
   }
 
   function phoneScenario() {
@@ -131,9 +118,8 @@
   }
 
   function summary() {
-    const w=selectedItem('watch'),t=selectedItem('tablet');
-    const selected=[w,t].filter(Boolean);
-    if(!selected.length)return '<div class="gttb-summary-placeholder">Select a watch or tablet above to see the additional device cost.</div>';
+    const selected=[selectedItem('watch')].filter(Boolean);
+    if(!selected.length)return '<div class="gttb-summary-placeholder">Select a watch above to see the additional device cost.</div>';
     const extras=selected.reduce((sum,item)=>sum+Number(item.monthly),0);
     const phone=phoneScenario();
     return `<div class="gttb-summary">
@@ -141,10 +127,10 @@
       <div class="gttb-summary-row"><span>${escapeHTML(active.phone.name)}${phoneCreditOverride!==null?' · What-if credit':''}</span><strong>${currency(phone)}/mo</strong></div>
       ${selected.map(item=>`<div class="gttb-summary-row"><span>${escapeHTML(item.name)}</span><strong>${currency(item.monthly)}/mo</strong></div>`).join('')}
       <div class="gttb-summary-divider"></div>
-      <div class="gttb-summary-row gttb-added"><span>Additional watch / tablet payments</span><strong>${currency(extras)}/mo</strong></div>
+      <div class="gttb-summary-row gttb-added"><span>Additional watch payment</span><strong>${currency(extras)}/mo</strong></div>
       <div class="gttb-summary-row gttb-total"><span>All selected device installments</span><strong>${currency(phone+extras)}/mo</strong></div>
       ${phoneCreditOverride!==null?'<p class="gttb-disclaimer gttb-whatif-warning">WHAT-IF PHONE CREDIT — hypothetical, not validated or applied to GTT.</p>':''}
-      <p class="gttb-disclaimer">Separate estimate, NOT added to GTT's phone price card. Requires all qualifying offers and new device lines. Phone plan, watch/tablet service, taxes, activation fees and other charges are not included. Confirm in OPUS/CCKM.</p>
+      <p class="gttb-disclaimer">Separate estimate, NOT added to GTT's phone price card. Requires all qualifying offers and new device lines. Phone plan, watch service, taxes, activation fees and other charges are not included. Confirm in OPUS/CCKM.</p>
     </div>`;
   }
 
@@ -152,17 +138,14 @@
     if(!active)return;
     const o=active.offer,terms=o.terms||{};
     const brand={apple:'Apple',samsung:'Samsung',google:'Google Pixel'}[o.brand]||'Device';
-    const tabs=[['watch','Watches']];
-    if(o.tablets.length)tabs.push(['tablet','Tablets'],['both','Both']);
-    if(!tabs.some(([key])=>key===tab))tab='watch';
-    const content=tab==='both'?combinedView():drawList(tab);
+    tab='watch';
+    const content=drawList(tab);
     const d=$('gttBundleDialog');
     d.innerHTML=`<div class="gttb-head"><div><p class="gttb-kicker">POTENTIAL ADD-ON SAVINGS</p><h2>${escapeHTML(brand)} Bundle Offers</h2></div><button class="gttb-close" type="button" data-bundle-close aria-label="Close bundle explorer">×</button></div>
       <div class="gttb-inner">
         <div class="gttb-phone"><div><span>Current GTT phone quote (unchanged)</span><strong>${escapeHTML(active.phone.name)} ${escapeHTML(active.phone.storage||'')}</strong></div><div class="gttb-phone-price">${currency(active.metric.monthly)}<span>/mo</span></div></div>
         ${phoneCreditPanel()}
-        <p class="gttb-subhead">${escapeHTML(terms.headline||'Watch and tablet offers')} · Offers dated ${escapeHTML(o.effective_on||'November 2026')}</p>
-        <div class="gttb-tabs" role="group" aria-label="Bundle category">${tabs.map(([key,label])=>`<button type="button" data-bundle-tab="${key}" aria-pressed="${key===tab}" >${label}</button>`).join('')}</div>
+        <p class="gttb-subhead">${escapeHTML(terms.headline||'Watch offers')} · Offers dated ${escapeHTML(o.effective_on||'November 2026')}</p>
         <div class="gttb-tabcontent">${content}</div>
         ${summary()}
         <details class="gttb-rules"><summary>How to qualify & stacking rules</summary>
@@ -192,8 +175,7 @@
     d.querySelectorAll('[data-bundle-tab]').forEach(btn=>btn.onclick=()=>{tab=btn.dataset.bundleTab;draw();});
     d.querySelectorAll('[data-bundle-device]').forEach(btn=>btn.onclick=()=>{
       const type=btn.dataset.bundleType, id=btn.dataset.bundleDevice;
-      if(type==='watch')chosenWatch=chosenWatch===id?null:id;
-      else chosenTablet=chosenTablet===id?null:id;
+      chosenWatch=chosenWatch===id?null:id;
       draw();
     });
   }
@@ -202,7 +184,7 @@
     if(loading)return;
     const quote=getQuote();
     if(!quote||!$('quoteDialog')?.open)return;
-    active=quote;chosenWatch=null;chosenTablet=null;phoneCreditOverride=null;creditPanelOpen=false;tab='watch';
+    active=quote;chosenWatch=null;phoneCreditOverride=null;creditPanelOpen=false;tab='watch';
     draw();$('gttBundleDialog').showModal();
   }
 
@@ -211,15 +193,15 @@
     if(!quote||!mount||$('gttBundleLink'))return;
     const link=document.createElement('button');
     link.id='gttBundleLink';link.hidden=true;link.type='button';
-    link.setAttribute('aria-label','Explore potential watch and tablet bundle offers');
-    link.innerHTML=`<span class="gttb-gift" aria-hidden="true">🎁</span><span class="gttb-linktext"><strong id="gttBundleBrand">Explore bundle offers</strong><small id="gttBundleSub">Optional watch and tablet savings</small></span><span class="gttb-chevron" aria-hidden="true">›</span>`;
+    link.setAttribute('aria-label','Explore potential watch bundle offers');
+    link.innerHTML=`<span class="gttb-gift" aria-hidden="true">🎁</span><span class="gttb-linktext"><strong id="gttBundleBrand">Explore bundle offers</strong><small id="gttBundleSub">Optional watch savings</small></span><span class="gttb-chevron" aria-hidden="true">›</span>`;
     // Insert between existing quote and customer-language/trade-record buttons.
     mount.after(link);
     const dialog=document.createElement('dialog');
     dialog.id='gttBundleDialog';dialog.className='gttb-dialog';dialog.setAttribute('aria-label','Optional bundle explorer');
     document.body.appendChild(dialog);
     dialog.addEventListener('click',ev=>{if(ev.target===dialog)dialog.close();});
-    dialog.addEventListener('close',()=>{active=null;chosenWatch=null;chosenTablet=null;phoneCreditOverride=null;creditPanelOpen=false;syncButton();});
+    dialog.addEventListener('close',()=>{active=null;chosenWatch=null;phoneCreditOverride=null;creditPanelOpen=false;syncButton();});
     link.onclick=openExplorer;
     new MutationObserver(syncButton).observe(quote,{attributes:true,attributeFilter:['open']});
     quote.addEventListener('close',()=>{if(dialog.open)dialog.close();syncButton();});
