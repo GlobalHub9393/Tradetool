@@ -1627,6 +1627,24 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 @keyframes gtt-leaf-fall{to{transform:translate(var(--drift),110vh) rotate(400deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.gtt-leaf-layer{display:none}#tradePage #priceCardLabel,#tradePage #amount{transition:none}}
 </style>
+<style>
+/* 5.1 responsive pass: stop column squeeze at tablet/desktop widths */
+#tradePage{max-width:1320px}
+#tradePage .inputs>.card{height:auto}
+#tradePage .chip{min-height:44px;font-size:13px}
+#tradePage .label{font-size:13.5px}
+#tradePage .clearbtn,#tradePage .plan-search button,#tradePage .lookup-search button{min-height:44px}
+#tradePage #nextUpHelp{font-size:13.5px;line-height:1.55}
+#tradePage #nextUpChk{width:22px;height:22px}
+@media(min-width:768px) and (max-width:899px){#tradePage .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+@media(min-width:900px) and (max-width:1199px){#tradePage .inputs{display:flex;flex-direction:column}#tradePage .display{width:380px;flex:0 0 380px}}
+@media(min-width:1200px){#tradePage .inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}#tradePage .display{width:400px;flex:0 0 400px}}
+@media(max-width:767px){
+ #tradePage .display{position:sticky;bottom:84px;z-index:20;max-height:42vh;overflow:auto}
+ #tradePage .d-amount{font-size:clamp(30px,9vw,40px)}
+ .v4-globe,[class*="language"]{bottom:150px!important}
+}
+</style>
 </head>
 <body>
 
@@ -1885,7 +1903,7 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
           <span class="no-trade-copy">Customer is not trading in a device.</span>
         </div>
         <div class="lookup-search">
-          <input id="tradeDeviceSearch" placeholder="Search trade-in phone — or tap for alphabetical list" autocomplete="off" aria-expanded="false" />
+          <input id="tradeDeviceSearch" placeholder="Search trade-in phone — or tap to browse" autocomplete="off" aria-expanded="false" />
           <button id="tradeDeviceClear" type="button">Clear</button>
           <div class="lookup-list" id="tradeDeviceSuggestions"><ul id="tradeDeviceSuggestionsList"></ul></div>
         </div>
@@ -1930,7 +1948,6 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
           <button class="chip qchip" data-v="130">$130</button>
           <button class="chip qchip" data-v="200">$200</button>
           <button class="chip qchip" data-v="180">$180</button>
-          <button class="chip qchip" data-v="180">$180</button>
           <button class="chip qchip" data-v="290">$290</button>
           <button class="chip qchip" data-v="400">$400+</button>
         </div>
@@ -1966,6 +1983,15 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
         <p id="nextUpHelp" style="margin-top:12px; color:var(--slate); font-size:13px;">Choose the feature shown on the customer's bill so the promo path is calculated correctly. Next Up Anytime uses the 33% path. Legacy Next Up uses the 50% path. <b>Select the customer’s current phone and confirm its condition.</b> The old phone is used for the payoff/turn-in path and does <b>not</b> receive a separate trade-value bill credit. Verify in OPUS/CCKM.</p>
         <p id="nextUpDisabledNote" style="margin-top:10px; color:#a32b2b; font-weight:600; font-size:13px; display:none;">Not available — Next Up requires turning in a device on an existing line, not a new line activation.</p>
         <p id="nextUpConditionWarning" style="margin-top:10px;padding:10px 12px;border-radius:10px;background:#fff1f1;border:1px solid #f2b8b8;color:#991b1b;font-weight:800;font-size:13px;display:none;">Poor condition selected — Next Up / Next Up Anytime cannot be used.</p>
+      </section>
+
+      <section id="activationCard" class="card">
+        <p class="label"><span class="step">5</span>New line or upgrade?</p>
+        <div class="chips">
+          <button type="button" class="chip" id="actNew" aria-pressed="false">New Line</button>
+          <button type="button" class="chip" id="actUp" aria-pressed="false">Upgrade</button>
+        </div>
+        <p style="margin:10px 0 0;color:var(--slate);font-size:13px;">Some offers differ by activation type — iPhone 18 Pro trade credit is upgrades only from Dec 22; new lines stay on tiered pricing.</p>
       </section>
 
       <details id="planReference" class="card plan-reference-section" style="padding:0; scroll-margin-top:90px;">
@@ -2653,13 +2679,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 5.0';
+  const VERSION = 'Version 5.1';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 5.0', month:'December 2026', updated:'12/21/2026' };
+  let releaseInfo = { version:'Version 5.1', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
@@ -3687,6 +3713,8 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
   function updateTradeDeviceSuggestions(showAll){
     const q=(tradeDeviceSearch.value||'').trim().toLowerCase(); tradeDeviceSuggestionsList.innerHTML='';
     let rows=TRADE_MODELS.filter(x=>!q||(x.brand+' '+x.model).toLowerCase().includes(q));
+    const maxVal=x=>Math.max(0,...x.rows.filter(r=>isTradeValueKnown(r.value)).map(r=>Number(r.value)));
+    rows=rows.slice().sort((a,b)=> q ? ((b.brand+' '+b.model).toLowerCase().startsWith(q)-(a.brand+' '+a.model).toLowerCase().startsWith(q)) || maxVal(b)-maxVal(a) : maxVal(b)-maxVal(a));
     if(!q&&!showAll){tradeDeviceSuggestions.classList.remove('open');return;}
     rows.slice(0,100).forEach(x=>{ const vals=x.rows.filter(r=>isTradeValueKnown(r.value)).map(r=>Number(r.value)); const li=document.createElement('li'); const l=document.createElement('span'); l.innerHTML=`<span class="lookup-brand">${escapeHtml(x.brand)}</span><br><span class="lookup-model">${escapeHtml(x.model)}</span>`; const rr=document.createElement('span'); rr.className='lookup-value '+(vals.length?'':'unknown'); rr.textContent=vals.length?(Math.min(...vals)===Math.max(...vals)?formatTradeValue(vals[0]):`${formatTradeValue(Math.min(...vals))}–${formatTradeValue(Math.max(...vals))}`):'verify value'; li.appendChild(l);li.appendChild(rr);li.addEventListener('click',()=>chooseTradeDevice(x.brand,x.model));tradeDeviceSuggestionsList.appendChild(li); });
     tradeDeviceSuggestions.classList.toggle('open',rows.length>0); tradeDeviceSearch.setAttribute('aria-expanded',rows.length?'true':'false');
@@ -4098,6 +4126,15 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
       <div style="color:var(--slate); font-size:13px;">Confirm in <a href="${CCKM}" target="_blank" rel="noopener noreferrer" style="color:#eaf3fb;">CCKM</a> if unsure.</div>
     </div>`;
     detailEl.appendChild(row);
+    const actNew=document.getElementById('actNew'), actUp=document.getElementById('actUp');
+    if(actNew&&actUp){
+      actNew.setAttribute('aria-pressed', state.tierAction==='new'?'true':'false');
+      actUp.setAttribute('aria-pressed', state.tierAction==='upgrade'?'true':'false');
+      if(!actNew.dataset.wired){ actNew.dataset.wired='1'; actUp.dataset.wired='1';
+        actNew.addEventListener('click',()=>{state.tierAction='new';render();});
+        actUp.addEventListener('click',()=>{state.tierAction='upgrade';render();});
+      }
+    }
     document.getElementById('tierNew').addEventListener('click', ()=> { state.tierAction = 'new'; render(); guidedAdvance(4,'display',120,760); });
     document.getElementById('tierUp').addEventListener('click', ()=> { state.tierAction = 'upgrade'; render(); guidedAdvance(4,'display',120,760); });
   }
@@ -4272,6 +4309,9 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     if(tieredSkip){
       const showSkip = !!(state.phone && hasActiveTieredOffer(state.phone));
       tieredSkip.style.display = showSkip ? 'block' : 'none';
+      const dimTrade = showSkip && !state.tradeDevice && !state.noTrade && !state.nextUp;
+      const condPanel = el('tradeConditionPanel'); if(condPanel) condPanel.style.opacity = dimTrade ? '0.45' : '1';
+      const quickRow = el('quick'); if(quickRow) quickRow.style.opacity = dimTrade ? '0.45' : '1';
       if(showSkip && !state.tradeDevice && !state.noTrade && state.tradeValueMode!=='manual'){
         tradeDbStatus.className='trade-db-status';
         tradeDbStatus.textContent=state.phone.name === 'iPhone 18 Pro' ? 'Skip trade to see tiered prices. Select a trade phone to quote the trade-in promotion.' : 'Optional for this tiered quote — only choose a current phone if using Next Up / Next Up Anytime.';
