@@ -2679,13 +2679,13 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
 
 <script>
 (async function(){
-  const VERSION = 'Version 5.2';
+  const VERSION = 'Version 5.3';
   const quoteDataSources={trades:false,catalog:false,promos:false};
   const GTT_ADMIN_FUNCTION = 'https://uwomiirfvllcafijmkmk.supabase.co/functions/v1/gtt-admin';
   let adminSessionPassword = '';
   const ADMIN_STORE_KEY = 'globalTradeToolAdminData_v2_test_0200';
   const HISTORY_KEY = 'globalTradeToolHistory_v2_test';
-  let releaseInfo = { version:'Version 5.2', month:'December 2026', updated:'12/21/2026' };
+  let releaseInfo = { version:'Version 5.3', month:'December 2026', updated:'12/21/2026' };
   const CCKM = "https://attone.lightning.force.com/lightning/r/Knowledge__kav/ka0fg000000eyyLAAQ/view?ws=%2Flightning%2Fr%2FKnowledge__kav%2Fka0fg000000fgcnAAA%2Fview";
   const AIR_TRADE_START = new Date(2026, 7, 7, 0, 0, 0, 0);
   function isIphoneAir(phone){ return !!(phone && String(phone.id || '').startsWith('ipair')); }
@@ -3557,6 +3557,25 @@ body.gtt-fall{--v4-blue:#b65b22}body.gtt-fall .v4-num,body.gtt-fall .v4-navbtn.a
     // 55+
     { name:'55+',                        group:'55plus', alt:'55 plus senior' },
 
+    // Added Dec 21, 2026 from OPUS qualifying legacy unlimited SOC lists (9/12/26)
+    { name:'Accessibility Plan',         group:'premium', alt:'AT&T Accessibility Unlimited Data' },
+    { name:'Unlimited Premium',          group:'premium', alt:'Your Way Premium legacy premium' },
+    { name:'Unlimited Starter 2.0',      group:'starter', alt:'Starter 2.0' },
+    { name:'FirstNet Premium 2.0',       group:'premium', alt:'FN Premium 2.0 FirstNet and Family Premium 2.0' },
+    { name:'FirstNet Elite 2.0',         group:'premium', alt:'FN Elite 2.0 FirstNet and Family Elite 2.0' },
+    { name:'FirstNet Unlimited',         group:'premium', alt:'FN Unlimited FirstNet and Family 1.0' },
+    { name:'FirstNet Mobile Responder',  group:'premium', alt:'FN Mobile Responder FirstNet Mbl Resp' },
+    { name:'FirstNet Agency Paid',       group:'premium', alt:'FN Agency Paid Enhanced Standard' },
+    { name:'Business Enhanced Standard', group:'premium', cru:true, alt:'Bus Enh Std CRU' },
+    { name:'Business Enhanced Plus',     group:'premium', cru:true, alt:'Bus Enh Plus CRU' },
+    { name:'Business Enhanced Advanced', group:'premium', cru:true, alt:'Bus Enh Advanced CRU' },
+    { name:'Business Enhanced Pro',      group:'premium', cru:true, alt:'Bus Enh Pro CRU' },
+    { name:'Business Unlimited Performance', group:'premium', cru:true, alt:'BU Performance CRU' },
+    { name:'Business Unlimited Elite',   group:'premium', cru:true, alt:'BU Elite CRU' },
+    { name:'Business Unlimited Preferred', group:'premium', cru:true, alt:'Bus Pref BU Preferred CRU' },
+    { name:'Business Unlimited Web Only', group:'premium', cru:true, alt:'BU Web Only CRU' },
+    { name:'Key Enterprise Unlimited',   group:'premium', cru:true, alt:'Key Ent Unl CRU' },
+    { name:'Business Premium Turbo',     group:'premium', cru:true, alt:'Premium 2.0 Turbo CRU' },
     // Not eligible / rerate recommended — old consumer, shared data, minute bucket, and retired plans
     { name:'Value Plus VL',              group:'valueplus_mobile', alt:'Value Plus' },
     { name:'Mobile Share',               group:'valueplus_mobile' },
